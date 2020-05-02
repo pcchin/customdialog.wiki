@@ -34,7 +34,25 @@ fragment.show(getSupportFragmentManager(), "TAG");
 ```
 For overriding the onDialogShown function:
 ```Java
+public static class CustomDismissibleDialogFragment extends DismissibleDialogFragment {
+        // Extension of DismissibleDialogFragment with onDialogShown utilized
+        public CustomDismissibleDialogFragment() {
+            super();
+        }
 
+        CustomDismissibleDialogFragment(AlertDialog alertDialog) {
+            // Specify the super that you wish to use
+            // This would be what you would use to call the fragment
+            // e.g. CustomDismissibleDialog dialog = new CustomDismissibleDialog(new AlertDialog.Builder(this).create());
+            super(alertDialog);
+        }
+
+        @Override
+        public void onDialogShown(@NonNull Dialog dialog) {
+            Toast.makeText(dialog.getContext(), R.string.toast_on_show, Toast.LENGTH_SHORT).show();
+        }
+    }
+}
 ```
 
 ## Constructors
@@ -55,6 +73,7 @@ One of the possible constructors used. The tag is assumed to be null.
 **Parameters**
 
 dialog - The Dialog to be displayed.
+
 manager - The FragmentManager used to display the dialog.
 
 ### public DefaultDialogFragment(AlertDialog dialog, FragmentManager manager, String tag)
@@ -69,3 +88,39 @@ manager - The FragmentManager used to display the dialog.
 tag - The tag for the Fragment.
 
 ## Functions
+
+### public void setPositiveButton(String text, Button.OnClickListener listener)
+Sets the positive button of the AlertDialog.
+
+**Parameters**
+
+text - The text for the button.
+
+listener - The OnClickListener for the button.
+
+### public void setNegativeButton(String text, Button.OnClickListener listener)
+Sets the negative button of the AlertDialog.
+
+**Parameters**
+
+text - The text for the button.
+
+listener - The OnClickListener for the button.
+
+### public void setNeutralButton(String text, Button.OnClickListener listener)
+Sets the neutral button of the AlertDialog.
+
+**Parameters**
+
+text - The text for the button.
+
+listener - The OnClickListener for the button.
+
+### public void onDialogShown(Dialog dialog)
+Set the function that would be run on the OnShowListener. This function would run after the buttons are set.
+
+If you wish to run a function within the onShowListener, override this function within a static class that extends this function as shown in the [Example Code](#example-code).
+
+**Parameters**
+
+dialog - The current AlertDialog.
