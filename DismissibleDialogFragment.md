@@ -32,6 +32,10 @@ fragment.setNegativeButton("Cancel", v -> {
 });
 fragment.show(getSupportFragmentManager(), "TAG");
 ```
+For overriding the onDialogShown function:
+```Java
+
+```
 
 ## Constructors
 
